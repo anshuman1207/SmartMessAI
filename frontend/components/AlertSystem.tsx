@@ -12,25 +12,25 @@ export default function AlertSystem({ current, predicted }: AlertSystemProps) {
  const wastePercent = ((current - predicted) / predicted) * 100;
   
  let config = {
- icon: <CheckCircle2 className="w-5 h-5 text-accent"/>,
+ icon: <CheckCircle2 className="w-5 h-5 text-emerald-500"/>,
  message:"Cooking optimized 🟢",
- containerClass:"bg-badge-bg/20 border-accent/20",
- textClass:"text-accent"
+ containerClass:"bg-emerald-500/10 border-emerald-500/20 backdrop-blur-md shadow-sm",
+ textClass:"text-emerald-700 dark:text-emerald-400 font-extrabold"
  };
 
  if (wastePercent > 20) {
  config = {
  icon: <AlertTriangle className="w-5 h-5 text-orange-600"/>,
  message:"High waste expected. Reduce cooking ⚠️",
- containerClass:"bg-orange-50 border-orange-200",
- textClass:"text-orange-900"
+ containerClass:"bg-orange-500/15 border-orange-500/30 backdrop-blur-md shadow-sm",
+ textClass:"text-orange-700 dark:text-orange-400 font-extrabold"
  };
  } else if (wastePercent >= 10) {
  config = {
- icon: <AlertCircle className="w-5 h-5 text-amber-600"/>,
+ icon: <AlertCircle className="w-5 h-5 text-amber-500"/>,
  message:"Moderate waste. Monitor closely",
- containerClass:"bg-amber-50 border-amber-200",
- textClass:"text-amber-900"
+ containerClass:"bg-amber-500/10 border-amber-500/20 backdrop-blur-md shadow-sm",
+ textClass:"text-amber-700 dark:text-amber-400 font-extrabold"
  };
  }
 

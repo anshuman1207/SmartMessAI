@@ -6,6 +6,7 @@ import { LandingHero } from '../components/landing/LandingHero';
 import { LandingCTA } from '../components/landing/LandingCTA';
 import { KitchenInsights } from '../components/landing/KitchenInsights';
 import { Toast } from '../components/ui/Toast';
+import { WasteBackground } from '../components/landing/WasteBackground';
 
 export default function Home() {
   const [selectedKitchen, setSelectedKitchen] = useState<string | null>(null);
@@ -17,7 +18,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EDE8DC] text-[#1A0A00] selection:bg-[#8B4513]/20">
+    <div className="relative min-h-screen bg-base-bg dark:bg-base-bg bg-[radial-gradient(circle_at_top,rgba(139,69,19,0.05),transparent)] transition-colors duration-300 text-base-text dark:text-base-text selection:bg-[#8B4513]/20 overflow-hidden">
+      <WasteBackground opacity="opacity-40" className="fixed inset-0" />
       <Head>
         <title>SmartMess AI | India's Smartest Kitchen Intelligence</title>
         <meta name="description" content="AI-powered demand forecasting and cost optimization for modern Indian kitchens." />
@@ -64,7 +66,7 @@ export default function Home() {
           className="h-10 w-auto object-contain opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700"
         />
         <p className="text-xs font-medium text-[#1A0A00]/20 mt-2">
-          © 2026 · Built on the PaakShala Design System
+          © 2026 Built by CodeVaders, SmartMessAI
         </p>
       </div>
     </footer>

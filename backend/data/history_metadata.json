@@ -1,0 +1,54 @@
+[
+  {
+    "hash": "e7aeb3be9c2c7f60cbb976dd6d8304f7",
+    "filename": "dataset_small_scale.csv",
+    "timestamp": "2026-04-05 07:46:54",
+    "metrics": {
+      "weekday_acc": 77.0,
+      "weekend_acc": 77.5,
+      "total_accuracy": 77.2,
+      "avg_attendance": 61.3,
+      "avg_waste": 7.3,
+      "dataset_volume": 365
+    }
+  },
+  {
+    "hash": "bc9856ed3363307643b88255df8c4df3",
+    "filename": "sample_data.csv",
+    "timestamp": "2026-04-05 07:47:07",
+    "metrics": {
+      "weekday_acc": 81.9,
+      "weekend_acc": 80.7,
+      "total_accuracy": 81.6,
+      "avg_attendance": 488.8,
+      "avg_waste": 55.2,
+      "dataset_volume": 365
+    }
+  },
+  {
+    "hash": "a8bd729f50de8e3098bd115ba9e8a5a5",
+    "filename": "dataset_large_scale.csv",
+    "timestamp": "2026-04-05 07:47:20",
+    "metrics": {
+      "weekday_acc": 82.2,
+      "weekend_acc": 81.5,
+      "total_accuracy": 82.0,
+      "avg_attendance": 2463.2,
+      "avg_waste": 270.0,
+      "dataset_volume": 365
+    }
+  },
+  {
+    "hash": "604e19cd9e389b0be3972b5ab0cf0133",
+    "filename": "dataset_small_scale.csv",
+    "timestamp": "2026-04-05 09:34:01",
+    "metrics": {
+      "weekday_acc": 86.0,
+      "weekend_acc": 82.0,
+      "total_accuracy": 85.0,
+      "avg_attendance": 500.0,
+      "avg_waste": 45.0,
+      "dataset_volume": 365
+    }
+  }
+]

@@ -35,7 +35,7 @@ export default function Navbar() {
           <img 
             src={isDark ? "/assets/logo/smartmess-ai-logo-dark.png" : "/assets/logo/smartmess-ai-logo.png"} 
             alt="SmartMess AI Logo" 
-            className={`h-14 w-auto object-contain ${isDark ? 'logo-blend-screen' : 'logo-blend-multiply'}`}
+            className={`w-[180px] h-auto object-contain ${isDark ? 'logo-blend-screen' : 'logo-blend-multiply'}`}
           />
         </div>
         
@@ -44,7 +44,7 @@ export default function Navbar() {
           <img 
             src={isDark ? "/assets/logo/smartmess-ai-logo-dark.png" : "/assets/logo/smartmess-ai-logo.png"} 
             alt="SmartMess AI Icon" 
-            className={`h-12 w-auto object-contain object-left ${isDark ? 'logo-blend-screen' : 'logo-blend-multiply'}`} 
+            className={`w-[140px] h-auto object-contain object-left ${isDark ? 'logo-blend-screen' : 'logo-blend-multiply'}`} 
           />
         </div>
       </div>

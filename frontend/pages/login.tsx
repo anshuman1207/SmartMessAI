@@ -84,12 +84,8 @@ export default function AuthPage() {
       <div className="relative z-10 flex flex-col items-center w-full max-w-md px-6">
         {/* Hero Logo & Tagline */}
         <div className="flex flex-col items-center gap-4 mb-10 text-center animate-fade-in-up">
-          <div className="logo-hover cursor-pointer scale-110">
-            <img 
-              src="/assets/logo/smartmess-ai-logo.png" 
-              alt="SmartMess AI Logo" 
-              className="w-[200px] h-auto object-contain logo-blend-multiply"
-            />
+          <div className="logo-hover cursor-pointer">
+            <h1 className="text-4xl md:text-5xl font-serif font-extrabold text-base-text tracking-tight">SmartMess AI</h1>
           </div>
           <p className="text-accent font-bold tracking-[0.25em] text-[10px] uppercase">
             AI-powered mess management

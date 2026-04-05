@@ -1,11 +1,9 @@
 import React from 'react';
-import { IndiaMapBackground } from './IndiaMapBackground';
 
 export const LandingHero: React.FC = () => {
   return (
     <section className="relative pt-40 pb-16 px-4 text-center overflow-hidden">
-      {/* Subtle India Map Background */}
-      <IndiaMapBackground className="translate-y-[-10%] sm:translate-y-[-5%]" />
+
 
       <div className="relative z-10 max-w-4xl mx-auto">
         <h1 className="flex flex-col gap-1 sm:gap-2">

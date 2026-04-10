@@ -24,7 +24,9 @@
   --base-bg: #EDE8DC;
   --base-text: #1A0A00;
   --accent-heading: #8B4513;
-  --card-bg: #F5F0E8;
+  --card-bg: rgba(245, 240, 232, 0.7);
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  --glass-border: rgba(139, 69, 19, 0.1);
   --illustration-bg: #DDD5C0;
   --badge-bg: #DED5B8;
   --icon-brown: #8B5A2B;
@@ -37,7 +39,9 @@
   --base-bg: #1A1510;
   --base-text: #E8DAC1;
   --accent: #D47B4A;
-  --card-bg: #241C13;
+  --card-bg: rgba(36, 28, 19, 0.6);
+  --glass-bg: rgba(0, 0, 0, 0.3);
+  --glass-border: rgba(232, 218, 193, 0.08);
   --badge-bg: #382E22;
   --icon-brown: #BFA07A;
   --icon-blue: #88A5B6;
@@ -139,3 +143,24 @@ body {
   border-radius: 12px;
   transition: all 0.3s ease;
 }
+
+/* Glassmorphism Utilities */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow-glass {
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 1px var(--glass-border);
+}
+
+.hover-glass:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.15);
+}
+

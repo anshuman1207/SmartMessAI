@@ -1,4 +1,5 @@
 import React from 'react';
+import { Flame, Gauge, TrendingUp } from 'lucide-react';
 
 interface OvercookScoreProps {
   current: number;
@@ -21,39 +22,49 @@ export default function OvercookScore({ current, predicted }: OvercookScoreProps
   
   const formattedScore = Math.round(score);
   let statusText = "Optimized";
-  let colorClasses = "text-icon-blue";
-  let bgClasses = "bg-badge-bg/50";
+  let colorClass = "text-emerald-500";
+  let bgClass = "bg-emerald-500/10 border-emerald-500/20";
   
   if (formattedScore >= 10 && formattedScore <= 20) {
     statusText = "Moderate";
-    colorClasses = "text-accent";
-    bgClasses = "bg-badge-bg";
+    colorClass = "text-amber-500";
+    bgClass = "bg-amber-500/10 border-amber-500/20";
   } else if (formattedScore > 20) {
-    statusText = "High inefficiency";
-    colorClasses = "text-[#C26738]";
-    bgClasses = "bg-badge-bg border-accent/20";
+    statusText = "Inefficient";
+    colorClass = "text-orange-600";
+    bgClass = "bg-orange-600/10 border-orange-600/20";
   }
   
   return (
-    <div className="bg-card-bg backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] p-8 flex flex-col justify-between h-full border border-border-subtle transition-all duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-      <div className="flex items-center justify-between pb-3 border-b border-border-subtle">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-base-text/70">
-          🔥 Overcooking Score
-        </h3>
+    <div className="glass-card shadow-glass rounded-3xl p-8 transition-all duration-500 hover:shadow-2xl hover-glass flex flex-col justify-between h-full group relative overflow-hidden">
+      {/* Dynamic Glow */}
+      <div className={`absolute top-0 right-0 w-20 h-20 blur-2xl opacity-5 -mr-8 -mt-8 transition-colors ${colorClass}`}></div>
+      
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-6">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-base-text/40 flex items-center gap-2">
+            <Gauge size={12} /> Overcook Rating
+          </p>
+          <div className={`p-3 rounded-2xl bg-base-text/5 ${colorClass} group-hover:scale-110 transition-transform duration-500 shadow-sm`}>
+            <Flame size={18} fill="currentColor" className="opacity-20" />
+          </div>
+        </div>
+        
+        <div className="space-y-3">
+          <h2 className={`text-5xl font-serif font-black tracking-tighter leading-none ${colorClass}`}>
+            {formattedScore}%
+          </h2>
+          <div className={`inline-flex items-center px-3 py-1 rounded-xl text-[9px] font-black uppercase tracking-widest border ${bgClass} ${colorClass}`}>
+            {statusText}
+          </div>
+        </div>
       </div>
       
-      <div className="mt-4 flex flex-col gap-1 bottom-0 mt-auto">
-        <div className={`text-3xl font-serif font-bold ${colorClasses}`}>
-          {formattedScore}%
-        </div>
-        <div className={`text-sm mt-1 font-semibold px-2.5 py-1 inline-flex items-center self-start rounded-xl border ${bgClasses} ${colorClasses} border-opacity-20`}>
-          {statusText}
-        </div>
+      <div className="relative z-10 mt-6 pt-4 border-t border-base-text/5">
+         <p className="text-[10px] font-bold text-base-text/30 uppercase tracking-widest leading-relaxed flex items-center gap-1.5">
+           <TrendingUp size={10} /> vs Dataset Baseline
+         </p>
       </div>
-      
-      <p className="text-xs font-semibold text-base-text/70 mt-4 pt-3 border-t border-border-subtle">
-        Compared to optimal cooking
-      </p>
     </div>
   );
 }

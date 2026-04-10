@@ -17,6 +17,9 @@ class PredictionRequest(BaseModel):
     weather: str
     menu_type: str
     weekday: str
+    event: str = "None"
+    attendance_variation: float = 0.0
+    shortage_probability_threshold: float = 0.05
 
 class UploadDatasetRequest(BaseModel):
     filename: str
@@ -40,7 +43,15 @@ def predict_demand_endpoint(req: PredictionRequest):
     """
     Predicts food demand based on students, weather, menu, and weekday.
     """
-    result = predict_demand(req.registered_students, req.weather, req.menu_type, req.weekday)
+    result = predict_demand(
+        req.registered_students,
+        req.weather,
+        req.menu_type,
+        req.weekday,
+        event=req.event,
+        attendance_variation=req.attendance_variation,
+        shortage_probability_threshold=req.shortage_probability_threshold
+    )
     return {
         "status": "success",
         "data": result

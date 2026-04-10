@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock } from 'lucide-react';
+import { Clock, Flame, Zap } from 'lucide-react';
 
 interface PeakHourCardProps {
   weekday: string;
@@ -37,29 +37,39 @@ export default function PeakHourCard({ weekday, mealType = 'Lunch', menuType = '
   const timeSuffix = 'PM';
 
   return (
-    <div className="bg-badge-bg/50 backdrop-blur-xl rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] border border-border-subtle p-5 flex flex-col justify-center transition-all duration-300 hover:shadow-[0_10px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 relative overflow-hidden">
-      <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
-        <Clock size={64} className="text-accent" />
-      </div>
+    <div className="glass-card shadow-glass rounded-3xl p-8 transition-all duration-500 hover:shadow-2xl hover-glass flex flex-col justify-between h-full group relative overflow-hidden">
+      {/* Decorative accent glow */}
+      <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 blur-[80px] -mr-16 -mt-16 group-hover:bg-orange-500/10 transition-colors"></div>
       
-      <div className="flex items-center justify-between pb-3 border-b border-border-subtle relative z-10">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-accent flex items-center gap-2">
-          <Clock size={16} /> Peak Demand Window
-        </h3>
-        <span className="inline-flex items-center gap-1 bg-[#C26738]/10 text-[#C26738] text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest border border-[#C26738]/20">
-          🔥 High Load
-        </span>
-      </div>
-      
-      <div className="mt-4 flex flex-col gap-1 relative z-10 bottom-0">
-        <div className="text-3xl font-serif font-bold text-base-text tracking-tight">
-          {startTime} – {endTime} <span className="text-lg text-base-text/70">{timeSuffix}</span>
+      <div className="relative z-10">
+        <div className="flex items-center justify-between mb-8 border-b border-base-text/5 pb-5">
+          <div className="flex items-center gap-3">
+             <div className="p-2.5 bg-orange-500/10 rounded-2xl text-orange-500">
+               <Clock size={20} />
+             </div>
+             <h3 className="text-xl font-serif font-black tracking-tight text-base-text">Peak Window</h3>
+          </div>
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-500/10 text-orange-600 text-[9px] font-black uppercase tracking-widest border border-orange-500/20">
+             <Flame size={10} className="fill-orange-500/20" /> Heavy Load
+          </div>
+        </div>
+        
+        <div className="space-y-4">
+          <div className="text-4xl font-serif font-black text-base-text tracking-tighter leading-none group-hover:scale-[1.02] transition-transform duration-500">
+            {startTime} – {endTime} 
+            <span className="text-xl text-base-text/30 ml-2 font-black uppercase tracking-widest">{timeSuffix}</span>
+          </div>
+          <div className="flex items-center gap-2 text-[10px] font-bold text-base-text/30 uppercase tracking-[0.2em]">
+            <Zap size={10} className="text-orange-500/50" /> Crowding threshold active
+          </div>
         </div>
       </div>
       
-      <p className="text-xs font-semibold text-base-text/70 mt-4 pt-2 border-t border-border-subtle relative z-10">
-        Highest crowd expected during this period
-      </p>
+      <div className="relative z-10 mt-8 pt-4 border-t border-base-text/5">
+         <p className="text-[10px] font-bold text-base-text/40 uppercase tracking-widest leading-relaxed">
+           Calculated from {menuType} menu patterns. Max staffing recommended.
+         </p>
+      </div>
     </div>
   );
 }

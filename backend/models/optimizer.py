@@ -105,7 +105,9 @@ def optimize_cooking(
             "shortage_probability_constraint": shortage_probability_threshold,
             "optimal_production_quantity_Q": optimal_q,
             "expected_structural_waste_meals": round(expected_waste_meals, 2),
-            "expected_structural_waste_kg": round(expected_waste_kg, 2)
+            "expected_structural_waste_kg": round(expected_waste_kg, 2),
+            "marginal_waste_probability": round(norm_cdf(z_val), 3),
+            "cost_sensitivity_inr": round(cost_per_meal_inr * (1 + z_score * 0.1), 2)
         },
         "recommendations": recommendations,
         "alert": alert,

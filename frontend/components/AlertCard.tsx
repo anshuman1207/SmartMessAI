@@ -1,31 +1,47 @@
 import React from 'react';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, ShieldAlert, Sparkles } from 'lucide-react';
 
 interface AlertCardProps {
- show: boolean;
- wastePercentage: number;
- wasteAmount: number;
- level: string;
+  show: boolean;
+  wastePercentage: number;
+  wasteAmount: number;
+  level: string;
 }
 
 export default function AlertCard({ show, wastePercentage, wasteAmount, level }: AlertCardProps) {
- if (!show) return null;
+  if (!show) return null;
 
- const isCritical = level === 'critical';
+  const isCritical = level === 'critical';
 
- return (
- <div className={`flex items-center gap-8 bg-card-bg backdrop-blur-xl border-l-4 ${isCritical ? 'border-l-red-500 border-red-200/50 ' : 'border-l-orange-500 border-orange-200/50 '} shadow-[0_4px_20px_rgba(0,0,0,0.05)] rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] p-8 pr-6 relative overflow-hidden`}>
- <div className={`shrink-0 rounded-2xl p-2.5 shadow-sm transition-transform hover:scale-105 ${isCritical ? 'bg-red-50 text-red-600 border border-red-100 ' : 'bg-orange-50 text-orange-600 border border-orange-100 '}`}>
- <AlertTriangle size={22} />
- </div>
- <div>
- <h3 className={`text-base flex items-center gap-2 font-bold tracking-tight capitalize ${isCritical ? 'text-red-700 ' : 'text-orange-700 '}`}>
- {isCritical ? 'Critical Waste Alert' : 'Waste Warning'}
- </h3>
- <p className="mt-0.5 text-sm font-medium text-base-text/70 leading-relaxed">
- Projected waste: <strong className={`${isCritical ? 'text-red-600 bg-red-50 ' : 'text-orange-600 bg-orange-50 '} px-1.5 py-0.5 rounded ml-1 mr-1`}>{wasteAmount}kg ({wastePercentage}%)</strong>. This requires immediate intervention.
- </p>
- </div>
- </div>
- );
+  return (
+    <div className={`group relative flex items-center gap-6 glass-card p-8 rounded-3xl border-l-4 transition-all duration-500 hover:shadow-2xl overflow-hidden
+      ${isCritical ? 'border-l-orange-600 border-orange-500/20 bg-orange-500/5' : 'border-l-amber-500 border-amber-500/20 bg-amber-500/5'}`}>
+      
+      {/* Dynamic Pulse Glow */}
+      <div className={`absolute top-0 left-0 w-full h-full opacity-10 animate-pulse pointer-events-none ${isCritical ? 'bg-orange-500/20' : 'bg-amber-500/20'}`}></div>
+      
+      <div className={`shrink-0 rounded-2xl p-3.5 shadow-glass transition-transform duration-500 group-hover:scale-110 
+        ${isCritical ? 'bg-orange-500/20 text-orange-600' : 'bg-amber-500/20 text-amber-600'}`}>
+        <ShieldAlert size={24} />
+      </div>
+      
+      <div className="relative z-10 space-y-1">
+        <div className="flex items-center gap-2">
+           <h3 className="text-lg font-serif font-black tracking-tight uppercase italic flex items-center gap-2">
+             {isCritical ? 'Critical Waste Risk' : 'Optimization Warning'}
+           </h3>
+           <span className="animate-bounce">⚠️</span>
+        </div>
+        <p className="text-sm font-semibold text-base-text/60 leading-relaxed max-w-md">
+          Predicted surplus of <span className={`px-2 py-0.5 rounded-lg font-black ${isCritical ? 'bg-orange-500/20 text-orange-600' : 'bg-amber-500/20 text-amber-600'}`}>
+            {wasteAmount}kg ({wastePercentage}%)
+          </span> detected for this scenario.
+        </p>
+      </div>
+      
+      <div className="absolute right-4 bottom-4 p-8 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
+         <Sparkles size={48} className={isCritical ? 'text-orange-500' : 'text-amber-500'} />
+      </div>
+    </div>
+  );
 }
